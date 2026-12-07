@@ -1,6 +1,7 @@
 ---
 title: "The `remove_matching` Pattern: Fixing Radio Mode OFF Desync in joshify"
 description: "How the `remove_matching` method replaced the retain+sync antipattern for Radio Mode OFF, eliminating the desync where the mode reported success while the queue remained unchanged. Verified against git diff in the fix/16-queue-remove-both-stores branch."
+pubDate: 2026-11-24
 tags:
   - joshify
   - rust

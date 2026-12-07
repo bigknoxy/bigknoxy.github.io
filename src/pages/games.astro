@@ -52,7 +52,7 @@ function isGameTag(tag: string): boolean {
 
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {sortedGames.map((game) => {
-        const href = game.data.demoUrl || game.data.repoUrl || `/projects/${game.slug}`;
+        const href = game.data.demoUrl || game.data.repoUrl || `/projects/${game.id}`;
         const isExternal = Boolean(game.data.demoUrl);
         const ctaLabel = game.data.demoUrl ? 'play --now →' : 'view --project →';
         return (

@@ -5,17 +5,18 @@ import TerminalBar from '../../components/layout/TerminalBar.astro';
 import Tag from '../../components/ui/Tag.astro';
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
   return projects.map((project) => ({
-    params: { slug: project.slug },
+    params: { slug: project.id },
     props: { project },
   }));
 }
 
 const { project }: { project: CollectionEntry<'projects'> } = Astro.props;
-const { Content } = await project.render();
+const { Content } = await render(project);
 const fileName = project.data.title.toUpperCase().replace(/\s+/g, '_');
 ---
 
