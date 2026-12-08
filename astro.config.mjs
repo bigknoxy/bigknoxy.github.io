@@ -1,5 +1,4 @@
 import { defineConfig } from "astro/config";
-import tailwind from "@astrojs/tailwind";
 import pagefind from "astro-pagefind";
 import { fileURLToPath } from "node:url";
 import path from "path";
@@ -13,7 +12,6 @@ export default defineConfig({
     format: "directory",
   },
   integrations: [
-    tailwind(),
     pagefind({
       customSearchQuery: (input) =>
         `https://bigknoxy.github.io/?q=${encodeURIComponent(input)}`,

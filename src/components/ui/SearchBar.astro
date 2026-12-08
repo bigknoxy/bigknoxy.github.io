@@ -92,7 +92,8 @@
 
     try {
       // Use dynamic import to load pagefind as ES module
-      const pagefind = await import('/pagefind/pagefind.js');
+      const PAGEFIND_URL = '/pagefind/pagefind.js';
+      const pagefind = await import(/* @vite-ignore */ PAGEFIND_URL);
       await pagefind.init();
       window.pagefind = pagefind;
       pagefindReady = true;
